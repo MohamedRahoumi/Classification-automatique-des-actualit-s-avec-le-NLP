@@ -60,3 +60,14 @@ def lemmatization(text):
 
     return " ".join(words)
 
+def compare_transformations(text):
+    normalized = normalize_text(text)
+    without_stopwords = remove_stopwords(normalized)
+    stemmed = stemming(without_stopwords)
+    lemmatized = lemmatization(without_stopwords)
+
+    print("Original       :", text)
+    print("Normalized     :", normalized)
+    print("Stop words     :", without_stopwords)
+    print("Stemming       :", stemmed)
+    print("Lemmatization  :", lemmatized)

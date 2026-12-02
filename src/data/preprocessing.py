@@ -1,7 +1,36 @@
 import re
 import string
+
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+
+
+CUSTOM_STOPWORDS = {
+    "a", "an", "the",
+    "and", "or", "but",
+    "if", "then", "than",
+    "is", "am", "are", "was", "were",
+    "be", "been", "being",
+    "have", "has", "had",
+    "do", "does", "did",
+    "will", "would", "shall", "should",
+    "can", "could", "may", "might", "must",
+    "of", "to", "in", "on", "at", "for",
+    "from", "with", "by", "about",
+    "as", "into", "through", "during",
+    "before", "after", "between",
+    "this", "that", "these", "those",
+    "i", "you", "he", "she", "it",
+    "we", "they", "me", "him", "her",
+    "us", "them",
+    "my", "your", "his", "its",
+    "our", "their"
+}
+
+stemmer = PorterStemmer()
+lemmatizer = WordNetLemmatizer()
+
+
 def normalize_text(text):
-    
     if not isinstance(text, str):
         return ""
 

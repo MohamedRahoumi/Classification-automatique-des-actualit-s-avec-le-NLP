@@ -42,3 +42,10 @@ def normalize_text(text):
     text = re.sub(r"\d+", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text
+def remove_stopwords(text):
+    words = text.split()
+    words = [word for word in words if word not in CUSTOM_STOPWORDS]
+
+    return " ".join(words)
+
+

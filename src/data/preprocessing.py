@@ -47,5 +47,16 @@ def remove_stopwords(text):
     words = [word for word in words if word not in CUSTOM_STOPWORDS]
 
     return " ".join(words)
+def stemming(text):
+    words = text.split()
+    words = [stemmer.stem(word) for word in words]
 
+    return " ".join(words)
+
+
+def lemmatization(text):
+    words = text.split()
+    words = [lemmatizer.lemmatize(word) for word in words]
+
+    return " ".join(words)
 

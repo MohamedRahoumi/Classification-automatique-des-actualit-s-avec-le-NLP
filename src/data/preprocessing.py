@@ -3,6 +3,14 @@ import string
 
 from nltk.stem import PorterStemmer, WordNetLemmatizer
 
+try:
+    from .load_dataset import load_data
+except ImportError:
+    try:
+        from load_dataset import load_data
+    except ImportError:
+        load_data = None
+
 
 CUSTOM_STOPWORDS = {
     "a", "an", "the",
@@ -71,10 +79,6 @@ def compare_transformations(text):
     print("Stop words     :", without_stopwords)
     print("Stemming       :", stemmed)
     print("Lemmatization  :", lemmatized)
-import sys, os
-sys.path.append(os.path.abspath(".."))  
-
-from load_dataset import load_data
 
 
 def word_tokenize(text):

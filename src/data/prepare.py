@@ -1,5 +1,12 @@
 from sklearn.model_selection import train_test_split
-from load_dataset import load_data
+
+try:
+    from .load_dataset import load_data
+except ImportError:
+    try:
+        from load_dataset import load_data
+    except ImportError:
+        load_data = None
 
 
 def prepare_data(dataset):

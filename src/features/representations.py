@@ -20,7 +20,7 @@ def build_vocabulary(texts, min_freq=2):
     for text in texts:
         counts.update(word_tokenize(normalize_text(text)))
 
-    words = sorted(word for word, count in counts.items() if count >= min_freq)
+    words = [word for word, count in counts.most_common() if count >= min_freq]
 
     vocabulary = {UNK_TOKEN: 0}
 
@@ -49,14 +49,23 @@ def main():
     X_train, X_val, X_test, _, _, _ = prepare_data(dataset)
 
     vocabulary = build_vocabulary(X_train)
-    X_train_encoded = [text_to_one_hot(text, vocabulary) for text in X_train]
-    X_val_encoded = [text_to_one_hot(text, vocabulary) for text in X_val]
-    X_test_encoded = [text_to_one_hot(text, vocabulary) for text in X_test]
+
+    # Materialiser tout le dataset serait trop volumineux (tokens x vocabulaire).
+    sample_size = 5
+    X_train_encoded = [
+        text_to_one_hot(text, vocabulary) for text in X_train[:sample_size]
+    ]
+    X_val_encoded = [
+        text_to_one_hot(text, vocabulary) for text in X_val[:sample_size]
+    ]
+    X_test_encoded = [
+        text_to_one_hot(text, vocabulary) for text in X_test[:sample_size]
+    ]
 
     print("Taille du vocabulaire :", len(vocabulary))
-    print("Train :", len(X_train_encoded))
-    print("Validation :", len(X_val_encoded))
-    print("Test :", len(X_test_encoded))
+    print("Train (echantillon) :", len(X_train_encoded))
+    print("Validation (echantillon) :", len(X_val_encoded))
+    print("Test (echantillon) :", len(X_test_encoded))
 
     return vocabulary, X_train_encoded, X_val_encoded, X_test_encoded
 

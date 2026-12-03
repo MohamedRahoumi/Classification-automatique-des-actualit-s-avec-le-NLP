@@ -51,4 +51,12 @@ def preprocess_texts(texts):
     return normalized, without_stopwords, stemmed, lemmatized, tokens
 
 
+def apply_bpe(texts, num_merges=10):
+    corpus = " ".join(texts)
+    bpe = BPE(num_merges=num_merges)
+    bpe.train(corpus)
+
+    return bpe
+
+
 

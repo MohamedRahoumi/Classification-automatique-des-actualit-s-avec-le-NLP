@@ -27,4 +27,28 @@ LABELS = {
 }
 
 
+def explore_dataset(dataset):
+    df = dataset["train"].to_pandas()
+    df["category"] = df["label"].map(LABELS)
+
+    print("Distribution des categories :")
+    print(df["category"].value_counts())
+    print("\nValeurs manquantes :")
+    print(df.isnull().sum())
+    print("\nTextes vides :", df["text"].str.strip().eq("").sum())
+    print("Doublons :", df.duplicated().sum())
+
+    return df
+
+
+def preprocess_texts(texts):
+    normalized = [normalize_text(text) for text in texts]
+    without_stopwords = [remove_stopwords(text) for text in normalized]
+    stemmed = [stemming(text) for text in without_stopwords]
+    lemmatized = [lemmatization(text) for text in without_stopwords]
+    tokens = [word_tokenize(text) for text in normalized]
+
+    return normalized, without_stopwords, stemmed, lemmatized, tokens
+
+
 

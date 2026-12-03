@@ -59,4 +59,43 @@ def apply_bpe(texts, num_merges=10):
     return bpe
 
 
+def main(sample_size=1000):
+    dataset = load_data()
+    df = explore_dataset(dataset)
 
+    X_train, X_val, X_test, y_train, y_val, y_test = prepare_data(dataset)
+
+    print("\nTailles des ensembles :")
+    print("Train      :", len(X_train))
+    print("Validation :", len(X_val))
+    print("Test       :", len(X_test))
+
+    sample_texts = list(X_train[:sample_size])
+    normalized, _, stemmed, lemmatized, tokens = preprocess_texts(sample_texts)
+
+    print("\nComparaison des transformations (premier article) :")
+    compare_transformations(sample_texts[0])
+    print("Stemming (lot)      :", stemmed[0])
+    print("Lemmatization (lot) :", lemmatized[0])
+
+    print("\nTokens (mots) :", tokens[0])
+    bpe = apply_bpe(normalized)
+    print("Tokens (sous-mots) :", bpe.tokenize(tokens[0][0]) if tokens[0] else [])
+
+    print("\nCategories numeriques :", LABELS)
+    print("Labels d'entrainement :", sorted(set(y_train)))
+
+    return X_train, X_val, X_test, y_train, y_val, y_test
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Etape 1 - preparation du dataset AG News")
+    parser.add_argument(
+        "--sample-size",
+        type=int,
+        default=1000,
+        help="Nombre d'articles utilises pour comparer les transformations"
+    )
+    args = parser.parse_args()
+
+    main(sample_size=args.sample_size)

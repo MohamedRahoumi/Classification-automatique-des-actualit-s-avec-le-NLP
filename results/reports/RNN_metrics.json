@@ -1,0 +1,34 @@
+{
+    "model": "RNN",
+    "accuracy": 0.8296052631578947,
+    "precision": 0.8290668833103959,
+    "recall": 0.8296052631578947,
+    "f1_score": 0.8287728686114467,
+    "classification_report": "              precision    recall  f1-score   support\n\n       World       0.86      0.81      0.83      1900\n      Sports       0.88      0.94      0.91      1900\n    Business       0.79      0.78      0.78      1900\n    Sci_Tech       0.79      0.79      0.79      1900\n\n    accuracy                           0.83      7600\n   macro avg       0.83      0.83      0.83      7600\nweighted avg       0.83      0.83      0.83      7600\n",
+    "cm": [
+        [
+            1532,
+            104,
+            131,
+            133
+        ],
+        [
+            55,
+            1795,
+            21,
+            29
+        ],
+        [
+            114,
+            64,
+            1477,
+            245
+        ],
+        [
+            78,
+            85,
+            236,
+            1501
+        ]
+    ]
+}

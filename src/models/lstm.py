@@ -1,3 +1,5 @@
+import os
+
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import (
     Embedding,
@@ -5,30 +7,20 @@ from tensorflow.keras.layers import (
     Dense,
     Dropout
 )
-from tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint
+from tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint, ReduceLROnPlateau
 
-from src.models.rnn import create_embedding_matrix
 
 VOCAB_SIZE = 10000
 EMBEDDING_DIM = 64
 HIDDEN_UNITS = 64
 
-embedding_cbow = create_embedding_matrix(
-    model_cbow,
-    word_index
-)
-
-embedding_skipgram = create_embedding_matrix(
-    model_skipgram,
-    word_index
-)
-def train_LSTM(X_train, y_train):
+def train_LSTM(X_train, y_train, word_index, embedding_mat):
     model = Sequential([
         # Transformation des tokens en vecteurs
         Embedding(
             input_dim=len(word_index) + 1,
             output_dim=100,
-            weights=[embedding_cbow],
+            weights=[embedding_mat],
             mask_zero=True,
             trainable=False
         ),
@@ -59,10 +51,11 @@ def train_LSTM(X_train, y_train):
 
     early_stop = EarlyStopping(
         monitor="val_loss",
-        patience=3,
+        patience=5,
         restore_best_weights=True
     )
-    
+
+    os.makedirs("models/best_models", exist_ok=True) 
     model_checkpoint = ModelCheckpoint(
         filepath="models/best_models/best_model_lstm.keras",
         monitor="val_loss",
@@ -71,13 +64,20 @@ def train_LSTM(X_train, y_train):
         verbose=1
     )
 
+    reduce_lr = ReduceLROnPlateau(
+        monitor="val_loss",
+        factor=0.2,
+        patience=5,
+        min_lr=0.001
+    )
+
     history = model.fit(
         X_train,
         y_train,
         epochs=20,
         batch_size=64,
         validation_split=0.2,
-        callbacks=[early_stop, model_checkpoint],
+        callbacks=[early_stop, model_checkpoint, reduce_lr],
         verbose=1
     )
 

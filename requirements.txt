@@ -1,0 +1,10 @@
+datasets
+nltk
+scikit-learn
+pandas
+matplotlib
+seaborn
+gensim
+mittens
+streamlit
+tensorflow

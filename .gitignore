@@ -1,0 +1,8 @@
+venv
+.venv
+
+__pycache__
+__init__.py
+
+models/best_models/*.keras
+models/best_models/*.h5
